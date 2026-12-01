@@ -190,7 +190,7 @@
         <table>
           <tr><th>问题</th><th>HTTP/1.1表现</th><th>HTTP/2改进</th></tr>
           <tr><td>队头阻塞</td><td>一个请求阻塞，后面的全部等待</td><td>多路复用，一个流阻塞不影响其他流</td></tr>
-          <tr><td>头部冗余</td><td>每次请求重复发送相同头部</td><td>HPACK压缩，头部压缩率可达80-90%</td></tr>
+          <tr><td>头部冗余</td><td>每次请求重复发送相同头部</td><td>HPACK压缩，头部压缩率典型量级 80-90%（教学示意，未在本仓重算）</td></tr>
           <tr><td>连接限制</td><td>浏览器限制6-8个连接/域名</td><td>单一连接，无限并发流</td></tr>
           <tr><td>协议开销</td><td>明文文本协议，解析慢</td><td>二进制帧，解析高效</td></tr>
           <tr><td>服务器推送</td><td>无法主动推送资源</td><td>Server Push可以提前推送</td></tr>
@@ -335,7 +335,7 @@
               <text x="492" y="206" fill="#065f46">接收端查表还原完整头部</text>
             </g>
           </svg>
-          <figcaption><span class="fig-no">图 26.2</span>　HPACK 动态表：首次出现的头部存入双方动态表并编号，之后相同头部只发索引号。静态表与 Huffman 编码进一步压缩，整体可达 80–90%。</figcaption>
+          <figcaption><span class="fig-no">图 26.2</span>　HPACK 动态表：首次出现的头部存入双方动态表并编号，之后相同头部只发索引号。静态表与 Huffman 编码进一步压缩，压缩率典型在 80–90% 这一量级（教学示意，随头部重复度变化，未在本仓重算）。</figcaption>
         </figure>
 
         <div class="warning">
